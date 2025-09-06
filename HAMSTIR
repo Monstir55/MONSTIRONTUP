@@ -1,0 +1,513 @@
+-- FINAL: Spawner Hub with Loading + Tabs + Search + KG/Age + Draggable + FIXED Hide Button
+-- Made by Monstir/Hamstir
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+
+-- -----------------------
+-- LOADING SCREEN (5s)
+-- -----------------------
+local loadingGui = Instance.new("ScreenGui")
+loadingGui.Name = "SpawnerLoading"
+loadingGui.IgnoreGuiInset = true
+loadingGui.ResetOnSpawn = false
+loadingGui.Parent = player:WaitForChild("PlayerGui")
+
+local loadFrame = Instance.new("Frame")
+loadFrame.Size = UDim2.new(0, 420, 0, 120)
+loadFrame.Position = UDim2.new(0.5, -210, 0.5, -60)
+loadFrame.BackgroundColor3 = Color3.fromRGB(22,22,22)
+loadFrame.Parent = loadingGui
+Instance.new("UICorner", loadFrame).CornerRadius = UDim.new(0,12)
+
+local loadTitle = Instance.new("TextLabel")
+loadTitle.Size = UDim2.new(1, -20, 0, 34)
+loadTitle.Position = UDim2.new(0, 10, 0, 8)
+loadTitle.BackgroundTransparency = 1
+loadTitle.Text = "Spawner Hub Loading..."
+loadTitle.TextColor3 = Color3.fromRGB(255,255,255)
+loadTitle.Font = Enum.Font.GothamBold
+loadTitle.TextSize = 18
+loadTitle.Parent = loadFrame
+
+local loadSub = Instance.new("TextLabel")
+loadSub.Size = UDim2.new(1, -20, 0, 22)
+loadSub.Position = UDim2.new(0, 10, 0, 44)
+loadSub.BackgroundTransparency = 1
+loadSub.Text = "Tiktok: Barniy_cheat"
+loadSub.TextColor3 = Color3.fromRGB(180,180,255)
+loadSub.Font = Enum.Font.Gotham
+loadSub.TextSize = 14
+loadSub.Parent = loadFrame
+
+local barBg = Instance.new("Frame")
+barBg.Size = UDim2.new(1, -20, 0, 20)
+barBg.Position = UDim2.new(0, 10, 1, -30)
+barBg.BackgroundColor3 = Color3.fromRGB(40,40,40)
+barBg.Parent = loadFrame
+Instance.new("UICorner", barBg).CornerRadius = UDim.new(0,8)
+
+local barFill = Instance.new("Frame")
+barFill.Size = UDim2.new(0,0,1,0)
+barFill.BackgroundColor3 = Color3.fromRGB(140,30,255)
+barFill.Parent = barBg
+Instance.new("UICorner", barFill).CornerRadius = UDim.new(0,8)
+
+-- animate (approx 5 seconds)
+for i = 1, 100 do
+	barFill:TweenSize(UDim2.new(i/100,0,1,0), Enum.EasingDirection.Out, Enum.EasingStyle.Linear, 0.05, true)
+	task.wait(0.05)
+end
+
+-- fade & destroy
+loadFrame:TweenSize(UDim2.new(0,420,0,0), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.5, true)
+loadFrame:TweenPosition(UDim2.new(0.5,-210,0.5,0), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.5, true)
+task.wait(0.6)
+loadingGui:Destroy()
+
+-- -----------------------
+-- MAIN GUI
+-- -----------------------
+local Spawner = loadstring(game:HttpGet("https://gitlab.com/darkdark/dark/-/raw/main/Spawner.lua"))()
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SpawnerHub"
+gui.ResetOnSpawn = false
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- main frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 460, 0, 360)
+mainFrame.Position = UDim2.new(0.5, -230, 0.5, -180)
+mainFrame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+mainFrame.Parent = gui
+Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0,10)
+
+-- top bar (title area)
+local topBar = Instance.new("Frame")
+topBar.Name = "TopBar"
+topBar.Size = UDim2.new(1, 0, 0, 34)
+topBar.Position = UDim2.new(0, 0, 0, 0)
+topBar.BackgroundColor3 = Color3.fromRGB(18,18,18)
+topBar.Parent = mainFrame
+Instance.new("UICorner", topBar).CornerRadius = UDim.new(0,8)
+topBar.ZIndex = 1
+topBar.Active = false -- ensure it doesn't steal clicks
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, -80, 1, 0)
+titleLabel.Position = UDim2.new(0, 10, 0, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "Spawner Hub - Made by Monstir/Hamstir"
+titleLabel.TextColor3 = Color3.fromRGB(255,215,0)
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.TextSize = 16
+titleLabel.TextXAlignment = Enum.TextXAlignment.Center
+titleLabel.Parent = topBar
+titleLabel.ZIndex = 1
+titleLabel.Active = false
+titleLabel.TextTransparency = 0 -- visible
+
+-- ==== FIXED HIDE BUTTON ====
+local hideBtn = Instance.new("TextButton")
+hideBtn.Name = "HideBtn"
+hideBtn.Size = UDim2.new(0, 36, 0, 28)
+hideBtn.Position = UDim2.new(1, -44, 0, 3) -- top-right with a margin
+hideBtn.AnchorPoint = Vector2.new(0, 0)
+hideBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50) -- visible color
+hideBtn.Text = "-" 
+hideBtn.Font = Enum.Font.GothamBold
+hideBtn.TextSize = 18
+hideBtn.TextColor3 = Color3.fromRGB(255,255,255)
+hideBtn.Parent = topBar
+hideBtn.ZIndex = 50
+hideBtn.Active = true
+hideBtn.AutoButtonColor = true
+Instance.new("UICorner", hideBtn).CornerRadius = UDim.new(0,6)
+
+-- Make sure nothing overlays the hide button
+topBar.ZIndex = 1
+titleLabel.ZIndex = 1
+hideBtn.ZIndex = 50
+
+-- content areas (tabs etc)
+local tabBar = Instance.new("Frame")
+tabBar.Size = UDim2.new(1, 0, 0, 36)
+tabBar.Position = UDim2.new(0, 0, 0, 34)
+tabBar.BackgroundColor3 = Color3.fromRGB(28,28,28)
+tabBar.Parent = mainFrame
+Instance.new("UICorner", tabBar).CornerRadius = UDim.new(0,6)
+tabBar.ZIndex = 1
+
+local content = Instance.new("Frame")
+content.Size = UDim2.new(1, -20, 1, -90)
+content.Position = UDim2.new(0, 10, 0, 80)
+content.BackgroundTransparency = 1
+content.Parent = mainFrame
+
+-- tab buttons (3 equal)
+local petsTabBtn = Instance.new("TextButton")
+petsTabBtn.Size = UDim2.new(1/3, -8, 1, -6)
+petsTabBtn.Position = UDim2.new(0, 6, 0, 4)
+petsTabBtn.BackgroundColor3 = Color3.fromRGB(44,44,44)
+petsTabBtn.Text = "Pets"
+petsTabBtn.Font = Enum.Font.GothamBold
+petsTabBtn.TextSize = 14
+petsTabBtn.TextColor3 = Color3.fromRGB(255,255,255)
+petsTabBtn.Parent = tabBar
+Instance.new("UICorner", petsTabBtn).CornerRadius = UDim.new(0,6)
+petsTabBtn.ZIndex = 2
+
+local seedsTabBtn = Instance.new("TextButton")
+seedsTabBtn.Size = UDim2.new(1/3, -8, 1, -6)
+seedsTabBtn.Position = UDim2.new(1/3, 6, 0, 4)
+seedsTabBtn.BackgroundColor3 = Color3.fromRGB(44,44,44)
+seedsTabBtn.Text = "Seeds"
+seedsTabBtn.Font = Enum.Font.GothamBold
+seedsTabBtn.TextSize = 14
+seedsTabBtn.TextColor3 = Color3.fromRGB(255,255,255)
+seedsTabBtn.Parent = tabBar
+Instance.new("UICorner", seedsTabBtn).CornerRadius = UDim.new(0,6)
+seedsTabBtn.ZIndex = 2
+
+local eggsTabBtn = Instance.new("TextButton")
+eggsTabBtn.Size = UDim2.new(1/3, -8, 1, -6)
+eggsTabBtn.Position = UDim2.new(2/3, 6, 0, 4)
+eggsTabBtn.BackgroundColor3 = Color3.fromRGB(44,44,44)
+eggsTabBtn.Text = "Eggs"
+eggsTabBtn.Font = Enum.Font.GothamBold
+eggsTabBtn.TextSize = 14
+eggsTabBtn.TextColor3 = Color3.fromRGB(255,255,255)
+eggsTabBtn.Parent = tabBar
+Instance.new("UICorner", eggsTabBtn).CornerRadius = UDim.new(0,6)
+eggsTabBtn.ZIndex = 2
+
+-- pages
+local petPage = Instance.new("Frame", content)
+petPage.Size = UDim2.new(1, 0, 1, 0)
+petPage.BackgroundTransparency = 1
+petPage.Visible = true
+
+local seedPage = Instance.new("Frame", content)
+seedPage.Size = UDim2.new(1, 0, 1, 0)
+seedPage.BackgroundTransparency = 1
+seedPage.Visible = false
+
+local eggPage = Instance.new("Frame", content)
+eggPage.Size = UDim2.new(1, 0, 1, 0)
+eggPage.BackgroundTransparency = 1
+eggPage.Visible = false
+
+-- helper to switch tabs
+local function showPage(page)
+	petPage.Visible = (page == petPage)
+	seedPage.Visible = (page == seedPage)
+	eggPage.Visible  = (page == eggPage)
+end
+
+petsTabBtn.MouseButton1Click:Connect(function() showPage(petPage) end)
+seedsTabBtn.MouseButton1Click:Connect(function() showPage(seedPage) end)
+eggsTabBtn.MouseButton1Click:Connect(function() showPage(eggPage) end)
+
+-- -----------------------
+-- Pets page (search + scroll + KG/Age inputs per item)
+-- -----------------------
+local petSearch = Instance.new("TextBox", petPage)
+petSearch.Size = UDim2.new(1, -20, 0, 32)
+petSearch.Position = UDim2.new(0, 10, 0, 6)
+petSearch.PlaceholderText = "Search pets..."
+petSearch.BackgroundColor3 = Color3.fromRGB(36,36,36)
+petSearch.TextColor3 = Color3.fromRGB(255,255,255)
+Instance.new("UICorner", petSearch).CornerRadius = UDim.new(0,6)
+
+-- Scroll area for pets
+local petScroll = Instance.new("ScrollingFrame", petPage)
+petScroll.Size = UDim2.new(1, -20, 1, -110)
+petScroll.Position = UDim2.new(0, 10, 0, 50)
+petScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+petScroll.ScrollBarThickness = 6
+petScroll.BackgroundTransparency = 1
+Instance.new("UICorner", petScroll).CornerRadius = UDim.new(0,6)
+local petLayout = Instance.new("UIListLayout", petScroll)
+petLayout.Padding = UDim.new(0,6)
+
+-- KG/Age input boxes (global fields to apply when clicking spawn)
+local kgInput = Instance.new("TextBox", petPage)
+kgInput.Size = UDim2.new(0.48, -10, 0, 32)
+kgInput.Position = UDim2.new(0, 10, 1, -48)
+kgInput.PlaceholderText = "KG (unlimited) — leave blank for 1"
+kgInput.BackgroundColor3 = Color3.fromRGB(36,36,36)
+kgInput.TextColor3 = Color3.fromRGB(255,255,255)
+Instance.new("UICorner", kgInput).CornerRadius = UDim.new(0,6)
+
+local ageInput = Instance.new("TextBox", petPage)
+ageInput.Size = UDim2.new(0.48, -10, 0, 32)
+ageInput.Position = UDim2.new(0.52, 0, 1, -48)
+ageInput.PlaceholderText = "Age (1-100) — leave blank for 1"
+ageInput.BackgroundColor3 = Color3.fromRGB(36,36,36)
+ageInput.TextColor3 = Color3.fromRGB(255,255,255)
+Instance.new("UICorner", ageInput).CornerRadius = UDim.new(0,6)
+
+local function refreshPetList()
+	-- clear list
+	for _,c in ipairs(petScroll:GetChildren()) do
+		if c:IsA("TextButton") or c:IsA("TextLabel") or c:IsA("Frame") then
+			c:Destroy()
+		end
+	end
+
+	-- layout will update CanvasSize below
+	for _, petName in ipairs(Spawner.GetPets()) do
+		if petSearch.Text == "" or string.find(string.lower(petName), string.lower(petSearch.Text)) then
+			-- each entry: row with spawn button
+			local row = Instance.new("Frame")
+			row.Size = UDim2.new(1, 0, 0, 34)
+			row.BackgroundTransparency = 1
+			row.Parent = petScroll
+
+			local label = Instance.new("TextLabel")
+			label.Size = UDim2.new(0.62, -6, 1, 0)
+			label.Position = UDim2.new(0, 2, 0, 0)
+			label.BackgroundTransparency = 1
+			label.Text = petName
+			label.TextColor3 = Color3.fromRGB(255,255,255)
+			label.Font = Enum.Font.Gotham
+			label.TextSize = 14
+			label.TextXAlignment = Enum.TextXAlignment.Left
+			label.Parent = row
+
+			local spawnBtn = Instance.new("TextButton")
+			spawnBtn.Size = UDim2.new(0.36, -6, 1, 0)
+			spawnBtn.Position = UDim2.new(0.64, 6, 0, 0)
+			spawnBtn.BackgroundColor3 = Color3.fromRGB(70,70,70)
+			spawnBtn.Text = "Spawn"
+			spawnBtn.TextColor3 = Color3.fromRGB(255,255,255)
+			spawnBtn.Font = Enum.Font.GothamBold
+			spawnBtn.TextSize = 14
+			spawnBtn.Parent = row
+			Instance.new("UICorner", spawnBtn).CornerRadius = UDim.new(0,6)
+
+			spawnBtn.MouseButton1Click:Connect(function()
+				local kg = tonumber(kgInput.Text) or 1
+				local age = tonumber(ageInput.Text) or 1
+				age = math.clamp(age, 1, 100)
+				Spawner.SpawnPet(petName, kg, age)
+			end)
+		end
+	end
+
+	-- resize canvas
+	petScroll.CanvasSize = UDim2.new(0, 0, 0, petLayout.AbsoluteContentSize.Y + 6)
+end
+
+petSearch:GetPropertyChangedSignal("Text"):Connect(refreshPetList)
+refreshPetList()
+
+-- -----------------------
+-- Seed page
+-- -----------------------
+local seedSearchBox = Instance.new("TextBox", seedPage)
+seedSearchBox.Size = UDim2.new(1, -20, 0, 32)
+seedSearchBox.Position = UDim2.new(0, 10, 0, 6)
+seedSearchBox.PlaceholderText = "Search seeds..."
+seedSearchBox.BackgroundColor3 = Color3.fromRGB(36,36,36)
+seedSearchBox.TextColor3 = Color3.fromRGB(255,255,255)
+Instance.new("UICorner", seedSearchBox).CornerRadius = UDim.new(0,6)
+
+local seedScroll = Instance.new("ScrollingFrame", seedPage)
+seedScroll.Size = UDim2.new(1, -20, 1, -60)
+seedScroll.Position = UDim2.new(0, 10, 0, 50)
+seedScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+seedScroll.ScrollBarThickness = 6
+seedScroll.BackgroundTransparency = 1
+local seedLayout = Instance.new("UIListLayout", seedScroll)
+seedLayout.Padding = UDim.new(0,6)
+
+local function refreshSeedList()
+	for _,c in ipairs(seedScroll:GetChildren()) do if c:IsA("TextButton") or c:IsA("Frame") then c:Destroy() end end
+	for _, seedName in ipairs(Spawner.GetSeeds()) do
+		if seedSearchBox.Text == "" or string.find(string.lower(seedName), string.lower(seedSearchBox.Text)) then
+			local b = Instance.new("TextButton")
+			b.Size = UDim2.new(1, 0, 0, 34)
+			b.BackgroundColor3 = Color3.fromRGB(70,70,70)
+			b.TextColor3 = Color3.fromRGB(255,255,255)
+			b.Text = "Spawn " .. seedName
+			b.Parent = seedScroll
+			Instance.new("UICorner", b).CornerRadius = UDim.new(0,6)
+			b.MouseButton1Click:Connect(function()
+				Spawner.SpawnSeed(seedName)
+			end)
+		end
+	end
+	seedScroll.CanvasSize = UDim2.new(0,0,0,seedLayout.AbsoluteContentSize.Y + 6)
+end
+
+seedSearchBox:GetPropertyChangedSignal("Text"):Connect(refreshSeedList)
+refreshSeedList()
+
+-- -----------------------
+-- Egg page
+-- -----------------------
+local eggSearchBox = Instance.new("TextBox", eggPage)
+eggSearchBox.Size = UDim2.new(1, -20, 0, 32)
+eggSearchBox.Position = UDim2.new(0, 10, 0, 6)
+eggSearchBox.PlaceholderText = "Search eggs..."
+eggSearchBox.BackgroundColor3 = Color3.fromRGB(36,36,36)
+eggSearchBox.TextColor3 = Color3.fromRGB(255,255,255)
+Instance.new("UICorner", eggSearchBox).CornerRadius = UDim.new(0,6)
+
+local eggScroll = Instance.new("ScrollingFrame", eggPage)
+eggScroll.Size = UDim2.new(1, -20, 1, -60)
+eggScroll.Position = UDim2.new(0, 10, 0, 50)
+eggScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+eggScroll.ScrollBarThickness = 6
+eggScroll.BackgroundTransparency = 1
+local eggLayout = Instance.new("UIListLayout", eggScroll)
+eggLayout.Padding = UDim.new(0,6)
+
+local function refreshEggList()
+	for _,c in ipairs(eggScroll:GetChildren()) do if c:IsA("TextButton") or c:IsA("Frame") then c:Destroy() end end
+	for _, eggName in ipairs(Spawner.GetEggs()) do
+		if eggSearchBox.Text == "" or string.find(string.lower(eggName), string.lower(eggSearchBox.Text)) then
+			local b = Instance.new("TextButton")
+			b.Size = UDim2.new(1, 0, 0, 34)
+			b.BackgroundColor3 = Color3.fromRGB(70,70,70)
+			b.TextColor3 = Color3.fromRGB(255,255,255)
+			b.Text = "Spawn " .. eggName
+			b.Parent = eggScroll
+			Instance.new("UICorner", b).CornerRadius = UDim.new(0,6)
+			b.MouseButton1Click:Connect(function()
+				Spawner.SpawnEgg(eggName)
+			end)
+		end
+	end
+	eggScroll.CanvasSize = UDim2.new(0,0,0,eggLayout.AbsoluteContentSize.Y + 6)
+end
+
+eggSearchBox:GetPropertyChangedSignal("Text"):Connect(refreshEggList)
+refreshEggList()
+
+-- -----------------------
+-- Tab switching logic (highlight selected)
+-- -----------------------
+local function selectTab(btn)
+	-- visual highlight
+	for _,v in ipairs({petsTabBtn, seedsTabBtn, eggsTabBtn}) do
+		v.BackgroundColor3 = Color3.fromRGB(44,44,44)
+	end
+	btn.BackgroundColor3 = Color3.fromRGB(70,70,70)
+end
+
+petsTabBtn.MouseButton1Click:Connect(function()
+	showPage(petPage)
+	selectTab(petsTabBtn)
+end)
+seedsTabBtn.MouseButton1Click:Connect(function()
+	showPage(seedPage)
+	selectTab(seedsTabBtn)
+end)
+eggsTabBtn.MouseButton1Click:Connect(function()
+	showPage(eggPage)
+	selectTab(eggsTabBtn)
+end)
+
+-- default
+selectTab(petsTabBtn)
+showPage(petPage)
+
+-- -----------------------
+-- FIXED hide button behavior (collapse to top bar)
+-- -----------------------
+local expandedSize = mainFrame.Size
+local collapsedSize = UDim2.new(expandedSize.X.Scale, expandedSize.X.Offset, 0, topBar.AbsoluteSize.Y or 34)
+local isHidden = false
+
+-- Ensure topBar and hideBtn are always on top (avoid overlap blocking)
+topBar.ZIndex = 100
+titleLabel.ZIndex = 100
+hideBtn.ZIndex = 200
+tabBar.ZIndex = 90
+content.ZIndex = 1
+
+hideBtn.MouseButton1Click:Connect(function()
+	-- debug print to confirm click
+	-- print("HIDE CLICKED")
+	if not isHidden then
+		-- hide content & tabs
+		tabBar.Visible = false
+		content.Visible = false
+		-- animate shrink
+		mainFrame:TweenSize(collapsedSize, Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.12, true)
+		-- change symbol
+		hideBtn.Text = "+"
+		isHidden = true
+	else
+		-- expand and re-center
+		mainFrame:TweenSize(expandedSize, Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.12, true)
+		mainFrame.Position = UDim2.new(0.5, -expandedSize.X.Offset/2, 0.5, -expandedSize.Y.Offset/2)
+		task.delay(0.12, function()
+			tabBar.Visible = true
+			content.Visible = true
+		end)
+		hideBtn.Text = "-"
+		isHidden = false
+	end
+end)
+
+-- -----------------------
+-- Make draggable by topBar (robust)
+-- -----------------------
+local UserInputService = game:GetService("UserInputService")
+local dragging, dragStart, startPos, dragInput
+
+topBar.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = true
+		dragStart = input.Position
+		startPos = mainFrame.Position
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+			end
+		end)
+	end
+end)
+
+topBar.InputChanged:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+		dragInput = input
+	end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+	if input == dragInput and dragging then
+		local delta = input.Position - dragStart
+		mainFrame.Position = UDim2.new(
+			startPos.X.Scale,
+			startPos.X.Offset + delta.X,
+			startPos.Y.Scale,
+			startPos.Y.Offset + delta.Y
+		)
+	end
+end)
+
+-- -----------------------
+-- Watermark (transparent)
+-- -----------------------
+local watermark = Instance.new("TextLabel")
+watermark.Size = UDim2.new(0, 240, 0, 20)
+watermark.AnchorPoint = Vector2.new(1, 1)
+watermark.Position = UDim2.new(1, -8, 1, -8)
+watermark.BackgroundTransparency = 1
+watermark.Text = "Made by Monstir/Hamstir"
+watermark.TextColor3 = Color3.fromRGB(255, 215, 0)
+watermark.TextTransparency = 0.45
+watermark.Font = Enum.Font.GothamBold
+watermark.TextSize = 14
+watermark.TextXAlignment = Enum.TextXAlignment.Right
+watermark.Parent = gui
+
+-- End of script
